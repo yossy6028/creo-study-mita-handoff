@@ -652,6 +652,27 @@
     .hero-lead br { display: none; }
     .hero-lead { font-size: 15px; }
   }
+  /* ---- お知らせ欄 ---- */
+  .news-top { padding-top: 24px; padding-bottom: 24px; }
+  .news-wrap { max-width: 900px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px 36px; }
+  .news-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .news-head h2 { font-family: var(--round); font-weight: 800; font-size: 22px; margin: 0; }
+  .news-more { font-size: 13.5px; font-weight: 600; color: var(--sub); }
+  .news-more:hover { color: var(--gold); }
+  .news-list { list-style: none; margin: 0; padding: 0; }
+  .news-list li + li { border-top: 1px solid var(--line); }
+  .news-list a { display: flex; align-items: center; gap: 14px; padding: 16px 0; font-size: 14.5px; }
+  .news-list a:hover .news-title { color: var(--gold); }
+  .news-list time { color: var(--faint); font-size: 13.5px; white-space: nowrap; }
+  .news-cat { font-size: 12px; font-weight: 600; border: 1px solid currentColor; border-radius: 100px; padding: 3px 10px; white-space: nowrap; }
+  .news-title { flex: 1; font-weight: 500; line-height: 1.7; transition: color .3s ease; }
+  .news-arrow { color: var(--faint); }
+  @media (max-width: 960px) {
+    .news-wrap { padding: 22px 20px; }
+    .news-list a { flex-wrap: wrap; gap: 6px 10px; }
+    .news-title { flex-basis: 100%; }
+    .news-arrow { display: none; }
+  }
 </style>
 </head>
 <body class="is-loading">
@@ -671,6 +692,7 @@
       <a href="#room">教室</a>
       <a href="#flow">入塾までの流れ</a>
       <a href="#faq">よくある質問</a>
+      <a href="news.html">お知らせ</a>
       <a href="#access">アクセス</a>
       <a class="nav-cta" href="#contact">お問い合わせ</a>
     </nav>
@@ -720,6 +742,20 @@
       <p class="asof">最終更新：2026年12月</p>
     </div>
   </section>
+
+  <!-- NEWS:START お知らせ欄（tools/build_news.py が news.json から作る。直接書き換えない） -->
+  <section id="news" class="section news-top">
+    <div class="wrap news-wrap rv">
+      <div class="news-head">
+        <h2>お知らせ</h2>
+        <a class="news-more" href="news.html">一覧を見る →</a>
+      </div>
+      <ul class="news-list">
+        <li><a href="news.html#2026-12-renewal"><time datetime="2026-12-10">2026年12月10日</time><span class="news-cat" style="color:var(--aqua)">お知らせ</span><span class="news-title">ホームページをリニューアルしました</span><span class="news-arrow">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <!-- NEWS:END -->
 
   <!-- ===== 1. コース（3本柱） ===== -->
   <section id="services" class="section">
