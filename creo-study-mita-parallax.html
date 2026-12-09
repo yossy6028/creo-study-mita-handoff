@@ -686,6 +686,7 @@
     .plx-band { height: 64svh; min-height: 420px; align-items: flex-end; }
     .plx-band-veil { background: linear-gradient(0deg, rgba(251,248,243,.95) 0%, rgba(251,248,243,.7) 45%, rgba(251,248,243,0) 80%); }
     .plx-band-inner { padding: 0 20px 36px; }
+    .plx-l { object-position: 74% center; }  /* スマホでは人物・机のある右側を見せる */
   }
   @media (prefers-reduced-motion: reduce) {
     .plx-l { transform: none !important; }
@@ -899,7 +900,6 @@
     <div class="plx" data-plx>
       <img class="plx-l plx-scene" data-depth="0.12" src="assets/parallax/band1-scene.webp" alt="机に向かって学ぶ子どもたち（イメージ）">
       <img class="plx-l plx-mid" data-depth="0.32" src="assets/parallax/band1-mid.webp" alt="" aria-hidden="true">
-      <img class="plx-l plx-near" data-depth="0.6" src="assets/parallax/band1-near.webp" alt="" aria-hidden="true">
     </div>
     <div class="plx-band-veil"></div>
     <div class="plx-band-inner rv">

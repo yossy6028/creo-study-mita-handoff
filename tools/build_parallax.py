@@ -21,22 +21,23 @@ SRC = ROOT / "creo-study-mita-onepage.html"
 OUT = ROOT / "creo-study-mita-parallax.html"
 
 
-def layers(name, alt):
+def layers(name, alt, near=True):
+    near_tag = (f'      <img class="plx-l plx-near" data-depth="0.6" src="assets/parallax/{name}-near.webp" alt="" aria-hidden="true">\n' if near else '')
     return (
         f'<div class="plx" data-plx>\n'
         f'      <img class="plx-l plx-scene" data-depth="0.12" src="assets/parallax/{name}-scene.webp" alt="{alt}">\n'
         f'      <img class="plx-l plx-mid" data-depth="0.32" src="assets/parallax/{name}-mid.webp" alt="" aria-hidden="true">\n'
-        f'      <img class="plx-l plx-near" data-depth="0.6" src="assets/parallax/{name}-near.webp" alt="" aria-hidden="true">\n'
+        + near_tag +
         f'    </div>'
     )
 
 
-def band(name, alt, title, text, cta=None):
+def band(name, alt, title, text, cta=None, near=True):
     btn = f'\n        <a class="btn-primary" href="{cta[1]}">{cta[0]}</a>' if cta else ''
     return f'''
   <!-- ===== 3層の区切り画面（{name}） ===== -->
   <section class="plx-band" aria-label="{title}">
-    {layers(name, alt)}
+    {layers(name, alt, near)}
     <div class="plx-band-veil"></div>
     <div class="plx-band-inner rv">
       <p class="plx-band-title">{title}</p>
@@ -64,6 +65,7 @@ CSS = """
     .plx-band { height: 64svh; min-height: 420px; align-items: flex-end; }
     .plx-band-veil { background: linear-gradient(0deg, rgba(251,248,243,.95) 0%, rgba(251,248,243,.7) 45%, rgba(251,248,243,0) 80%); }
     .plx-band-inner { padding: 0 20px 36px; }
+    .plx-l { object-position: 74% center; }  /* スマホでは人物・机のある右側を見せる */
   }
   @media (prefers-reduced-motion: reduce) {
     .plx-l { transform: none !important; }
@@ -128,7 +130,8 @@ def main():
     # 区切り画面1：コース → 教室
     b1 = band("band1", "机に向かって学ぶ子どもたち（イメージ）",
               "自分で考えて、自分で解く。",
-              "答えを覚えるのではなく、考え方を身につける。<br>その積み重ねが、学び続ける力になります。")
+              "答えを覚えるのではなく、考え方を身につける。<br>その積み重ねが、学び続ける力になります。",
+              near=False)  # band1-near（鉛筆）は大きすぎたため使わない
     anchor1 = '  <!-- ===== 2. 教室 ===== -->'
     assert anchor1 in html
     html = html.replace(anchor1, b1 + anchor1, 1)
