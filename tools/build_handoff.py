@@ -19,7 +19,8 @@ MARK = ".build_handoff_output"
 
 def prepare_out():
     # 元ファイルのあるフォルダやその親を消さないように確かめてから作り直す
-    if OUT == ROOT or OUT in ROOT.parents or (OUT.parent == ROOT and OUT.name in {"assets", "tools", ".git"}):
+    protected = [ROOT / d for d in ("assets", "tools", ".git")]
+    if OUT == ROOT or OUT in ROOT.parents or any(OUT == d or d in OUT.parents for d in protected):
         sys.exit(f"出力先に使えないフォルダです: {OUT}")
     if OUT.exists():
         if not OUT.is_dir():
