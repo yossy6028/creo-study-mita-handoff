@@ -8,12 +8,28 @@
   news.html    … お知らせ一覧（トップへのリンクを index.html に直し、noindex を外したもの）
   assets/      … ページが使う画像だけ
   はじめにお読みください.txt … 組み込む方への説明
+（出力先には目印のファイル .build_handoff_output も作られる。渡すときは含めなくてよい）
 """
 import re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "handoff"
+OUT = (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "handoff").resolve()
+MARK = ".build_handoff_output"
+
+def prepare_out():
+    # 元ファイルのあるフォルダやその親を消さないように確かめてから作り直す
+    protected = [ROOT / d for d in ("assets", "tools", ".git")]
+    if OUT == ROOT or OUT in ROOT.parents or any(OUT == d or d in OUT.parents for d in protected):
+        sys.exit(f"出力先に使えないフォルダです: {OUT}")
+    if OUT.exists():
+        if not OUT.is_dir():
+            sys.exit(f"出力先がファイルです: {OUT}")
+        if any(OUT.iterdir()) and not (OUT / MARK).exists():
+            sys.exit(f"出力先が空でなく、このスクリプトが作ったフォルダでもありません: {OUT}")
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    (OUT / MARK).write_text("tools/build_handoff.py の出力先\n", encoding="utf-8")
 
 def clean(html):
     html = re.sub(r'<!-- 試作版のため検索エンジンに載せない。公開時にこの行を削除する -->\n<meta name="robots" content="noindex, nofollow">\n', '', html)
@@ -22,8 +38,7 @@ def clean(html):
     return html
 
 def main():
-    if OUT.exists(): shutil.rmtree(OUT)
-    OUT.mkdir(parents=True)
+    prepare_out()
     top = clean((ROOT / "creo-study-mita-onepage.html").read_text(encoding="utf-8"))
     assert 'proto-ribbon">' not in top and 'class="todo' not in top
     news = clean((ROOT / "news.html").read_text(encoding="utf-8"))
