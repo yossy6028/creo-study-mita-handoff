@@ -154,7 +154,7 @@
       "name": "最寄り駅から何分ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "都営浅草線・京急本線「泉岳寺駅」から徒歩2分です。JR「高輪ゲートウェイ駅」から徒歩8分、東京メトロ南北線「白金高輪駅」から徒歩10分、都営三田線・浅草線「三田駅」から徒歩11分です。"
+        "text": "都営浅草線・京急本線「泉岳寺駅」の3番出口から徒歩2分です。JR「高輪ゲートウェイ駅」からも徒歩8分で通えます。"
       }
     },
     {
@@ -178,7 +178,7 @@
       "name": "中学受験をしない場合も通えますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。アビリティプログラム（パズル算数・読みとく国語）は、考える力や読む力といった学びの土台を育てる講座で、中学受験をしないお子さまも受講いただけます。"
+        "text": "はい、通っていただけます。高校受験を目指すスタンダードプログラムや、一人ひとりに合わせて進める個別指導（プライベートプログラム）で、それぞれの目的に合わせて対応します。小1〜小6のアビリティプログラム（パズル算数・読みとく国語）も、中学受験をするかどうかにかかわらず受講いただけます。"
       }
     },
     {
@@ -207,18 +207,10 @@
     },
     {
       "@type": "Question",
-      "name": "他の塾と併用できますか？",
+      "name": "授業を休んだ場合はどうなりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい、他塾との併用生も受け付けております。ご家庭の状況に合わせてご相談ください。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "授業を休んだ場合、振替はできますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "グループ指導をお休みされた場合は、個別指導で欠席対応をいたします。個別指導（1対2）は、前日までにご連絡いただければ振替授業が可能です。"
+        "text": "グループ指導をお休みされた場合は、個別指導で欠席対応をいたします。"
       }
     },
     {
@@ -250,7 +242,7 @@
       "name": "個別指導の1対1と1対2は何が違いますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1対1は、キャリアと実績を持つエキスパート講師がマンツーマンで指導するコースで、御三家中学・早慶附属・国立中高などを志望する方向けです。1対2は先生1人に生徒2人で、1回80分・1教科につき毎週1回の授業です。どちらも対象は小3〜中3です。"
+        "text": "1対2は、先生1人に生徒2人で学ぶ形で、1回80分の授業です。1対1は先生とマンツーマンで学ぶ形で、お子さまに合わせて授業時間を調整できます。どちらも対象は小3〜中3です。"
       }
     },
     {
@@ -270,7 +262,7 @@
   "@type": "WebPage",
   "name": "港区三田・泉岳寺の学習塾 クレオスタディ三田教室",
   "inLanguage": "ja",
-  "dateModified": "2026-12-01",
+  "dateModified": "2026-12-09",
   "about": {"@id": "#creo-study-mita"}
 }
 </script>
@@ -598,6 +590,9 @@
   .pillar-title { font-family: var(--round); font-weight: 800; font-size: 24px; margin: 0 0 8px; }
   .pillar-lead { font-size: 14.5px; line-height: 1.95; color: var(--sub); margin: 0; }
   .ability-grid { max-width: 1120px; }
+  .kobetsu-wrap { max-width: 900px; margin-left: auto; margin-right: auto; }
+  .kobetsu-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: calc(100% - 56px); margin: 28px auto 0; }
+  .kobetsu-photos img { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: 16px; transition: clip-path 1s var(--rv-e), transform .7s var(--rv-e); }
   .point-list { margin: 16px 0 0; padding: 0 0 0 1.2em; display: flex; flex-direction: column; gap: 8px; }
   .point-list li { font-size: 14px; line-height: 1.85; color: var(--sub2); }
   .point-list li::marker { color: var(--dot-gold); }
@@ -844,30 +839,29 @@
         </article>
       </div>
 
-      <!-- 04 個別指導 -->
-      <div class="course-grid2 ability-grid rv" data-stagger style="margin-top:56px">
+      <!-- 04 個別指導（1対1・1対2）：12/9打ち合わせで1枚にまとめる -->
+      <div class="kobetsu-wrap rv" style="margin-top:56px">
         <article class="card course-card" id="kobetsu">
-          <div class="course-photo ph"><img src="assets/mita-photos/private1on1.jpg" alt="個別指導1対1の授業風景"></div>
-          <div class="course-body" style="border-top:5px solid var(--dot-green)">
-            <div class="course-num" style="color:var(--green);margin-top:16px">04</div>
-            <span class="course-target">小3〜中3</span>
-            <h3 class="item">個別指導 1対1</h3>
-            <div class="course-tag" style="color:var(--green)">エキスパート講師のマンツーマン</div>
-            <p class="body-sm">御三家中学・早慶附属・国立中高などを志望される方のためのコースです。キャリアと実績を持ったエキスパート講師のみが指導を担当します。</p>
+          <div class="kobetsu-photos ph">
+            <img src="assets/mita-photos/private1on1.jpg" alt="個別指導（1対1）の授業風景">
+            <img src="assets/mita-photos/private1on2.jpg" alt="個別指導（1対2）の授業風景">
           </div>
-        </article>
-        <article class="card course-card">
-          <div class="course-photo ph"><img src="assets/mita-photos/private1on2.jpg" alt="個別指導1対2の授業風景"></div>
           <div class="course-body" style="border-top:5px solid var(--dot-green)">
             <div class="course-num" style="color:var(--green);margin-top:16px">04</div>
             <span class="course-target">小3〜中3</span>
-            <h3 class="item">個別指導 1対2</h3>
-            <div class="course-tag" style="color:var(--green)">先生1人に、生徒2人</div>
-            <p class="body-sm">1回80分、1講座（1教科）につき毎週1回の授業です。前日までのご連絡で振替授業も可能。グループ指導との併用で苦手教科の克服にも有効で、私立中学のカリキュラムに合わせた学習にも対応します。</p>
+            <h3 class="item">個別指導（1対1・1対2）</h3>
+            <div class="course-tag" style="color:var(--green)">先生1人に生徒1人、または生徒2人</div>
+            <p class="body-sm">一人ひとりの理解度や目標に合わせて進める個別指導です。先生とマンツーマンで学ぶ1対1と、先生1人に生徒2人で学ぶ1対2があります。</p>
+            <ul class="point-list">
+              <li>1対2は、1回80分の授業です</li>
+              <li>1対1は、お子さまに合わせて授業時間を調整できます</li>
+              <li>グループ指導と組み合わせて、苦手教科の克服に取り組めます</li>
+              <li>私立中学に通うお子さまの、学校のカリキュラムに合わせた学習にも対応します</li>
+            </ul>
           </div>
         </article>
       </div>
-      <p class="svc-note rv">他塾との併用も受け付けております。どのコースが合うか迷われたら、お気軽にご相談ください。</p>
+      <p class="svc-note rv">どのコースが合うか迷われたら、お気軽にご相談ください。</p>
     </div>
   </section>
 
@@ -923,7 +917,7 @@
         <div class="card flow-card">
           <div class="flow-num" style="background:var(--dot-aqua)">2</div>
           <h3 class="item" style="margin-bottom:12px">無料体験授業</h3>
-          <p class="body-sm">実際の授業を無料でご体験いただけます。教室の雰囲気や先生との相性をお確かめください。</p>
+          <p class="body-sm">実際の授業を無料でご体験いただき、教室の環境や雰囲気をお確かめください。そのうえで、お子さまに合った学び方をご提案します。</p>
         </div>
         <div class="card flow-card">
           <div class="flow-num" style="background:var(--dot-green)">3</div>
@@ -952,7 +946,7 @@
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Q</span><span>最寄り駅から何分ですか？</span><span class="faq-mark"></span></summary>
-          <p class="faq-a">都営浅草線・京急本線「泉岳寺駅」から徒歩2分です。JR「高輪ゲートウェイ駅」から徒歩8分、東京メトロ南北線「白金高輪駅」から徒歩10分、都営三田線・浅草線「三田駅」から徒歩11分です。</p>
+          <p class="faq-a">都営浅草線・京急本線「泉岳寺駅」の3番出口から徒歩2分です。JR「高輪ゲートウェイ駅」からも徒歩8分で通えます。</p>
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Q</span><span>何年生から通えますか？</span><span class="faq-mark"></span></summary>
@@ -964,7 +958,7 @@
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Q</span><span>中学受験をしない場合も通えますか？</span><span class="faq-mark"></span></summary>
-          <p class="faq-a">はい。アビリティプログラム（パズル算数・読みとく国語）は、考える力や読む力といった学びの土台を育てる講座で、中学受験をしないお子さまも受講いただけます。</p>
+          <p class="faq-a">はい、通っていただけます。高校受験を目指すスタンダードプログラムや、一人ひとりに合わせて進める個別指導（プライベートプログラム）で、それぞれの目的に合わせて対応します。小1〜小6のアビリティプログラム（パズル算数・読みとく国語）も、中学受験をするかどうかにかかわらず受講いただけます。</p>
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Q</span><span>アドバンスドプログラム（中学受験）はどんな授業ですか？</span><span class="faq-mark"></span></summary>
@@ -979,12 +973,8 @@
           <p class="faq-a">はい。一つの教室の中で、少人数グループ指導と個別指導を組み合わせて受講できます。お子さまの生活リズムや学習状況に合わせて、自分のペースで学べる形をご提案します。</p>
         </details>
         <details class="faq-item">
-          <summary><span class="faq-q">Q</span><span>他の塾と併用できますか？</span><span class="faq-mark"></span></summary>
-          <p class="faq-a">はい、他塾との併用生も受け付けております。ご家庭の状況に合わせてご相談ください。</p>
-        </details>
-        <details class="faq-item">
-          <summary><span class="faq-q">Q</span><span>授業を休んだ場合、振替はできますか？</span><span class="faq-mark"></span></summary>
-          <p class="faq-a">グループ指導をお休みされた場合は、個別指導で欠席対応をいたします。個別指導（1対2）は、前日までにご連絡いただければ振替授業が可能です。</p>
+          <summary><span class="faq-q">Q</span><span>授業を休んだ場合はどうなりますか？</span><span class="faq-mark"></span></summary>
+          <p class="faq-a">グループ指導をお休みされた場合は、個別指導で欠席対応をいたします。</p>
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Q</span><span>アビリティプログラムとは何ですか？</span><span class="faq-mark"></span></summary>
@@ -1000,7 +990,7 @@
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Q</span><span>個別指導の1対1と1対2は何が違いますか？</span><span class="faq-mark"></span></summary>
-          <p class="faq-a">1対1は、キャリアと実績を持つエキスパート講師がマンツーマンで指導するコースで、御三家中学・早慶附属・国立中高などを志望する方向けです。1対2は先生1人に生徒2人で、1回80分・1教科につき毎週1回の授業です。どちらも対象は小3〜中3です。</p>
+          <p class="faq-a">1対2は、先生1人に生徒2人で学ぶ形で、1回80分の授業です。1対1は先生とマンツーマンで学ぶ形で、お子さまに合わせて授業時間を調整できます。どちらも対象は小3〜中3です。</p>
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Q</span><span>電話での問い合わせは何時まで受け付けていますか？</span><span class="faq-mark"></span></summary>
@@ -1021,8 +1011,7 @@
           <tr><th scope="row">アビリティプログラム<br>（パズル算数・読みとく国語）</th><td>小1〜小6</td><td>講座</td><td>パズル算数は、仮説と検証をくりかえして答えを導き、「気づく」センスと「解く」チカラを育てます。読みとく国語は、良書にたくさん触れて表現力・語彙力・読解力を育てます。</td></tr>
           <tr><th scope="row">アドバンスドプログラム<br>（中学受験）</th><td>小3〜小6</td><td>少人数グループ指導（1教科から）</td><td>私国立中学受験対策。週2回の授業で受験カリキュラムを消化。小6の夏以降は、志望校ごとの対策を個別指導で行えます。</td></tr>
             <tr><th scope="row">スタンダードプログラム<br>（高校受験）</th><td>小学生〜中学生</td><td>少人数グループ指導</td><td>学校教科書準拠。先取りで学び、高校受験を目指します。</td></tr>
-          <tr><th scope="row">個別指導 1対1</th><td>小3〜中3</td><td>マンツーマン</td><td>御三家中学・早慶附属・国立中高などを志望する方向け。キャリアと実績を持つエキスパート講師が担当します。</td></tr>
-          <tr><th scope="row">個別指導 1対2</th><td>小3〜中3</td><td>先生1人に生徒2人</td><td>1回80分、1教科につき毎週1回。前日までの連絡で振替授業が可能。グループ指導との併用もできます。</td></tr>
+          <tr><th scope="row">個別指導<br>（1対1・1対2）</th><td>小3〜中3</td><td>先生1人に生徒1人、または生徒2人</td><td>1対2は1回80分。1対1はお子さまに合わせて授業時間を調整できます。グループ指導との組み合わせもできます。</td></tr>
         </tbody>
       </table>
     </div>
