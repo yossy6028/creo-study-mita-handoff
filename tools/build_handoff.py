@@ -37,6 +37,58 @@ def clean(html):
     assert 'noindex' not in html
     return html
 
+# お知らせは、吉井側の GitHub Pages に置いた news.json を読みに行って表示する。
+# 組み込み先のサーバーを触らずに、news.json の更新だけでお知らせを変えられるようにするため。
+# 読み込めないとき（オフライン・GitHub停止など）は、ファイルに書き込まれたお知らせがそのまま表示される。
+NEWS_URL = "https://yossy6028.github.io/creo-study-mita-handoff/news.json"
+
+LOADER = """<script>
+/* お知らせを news.json（吉井管理）から読み込んで表示する。失敗したら書き込み済みの内容のまま */
+(function () {
+  var MODE = "__MODE__", SRC = "__URL__", TOP_COUNT = 3;
+  var COLOR = {"お知らせ": "var(--aqua)", "イベント": "var(--coral)", "休講": "var(--gold)", "講習": "var(--green)"};
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function jdate(d) { var p = d.split("-"); return +p[0] + "年" + +p[1] + "月" + +p[2] + "日"; }
+  function cat(c) { var s = el("span", "news-cat", c); s.style.color = COLOR[c] || "var(--aqua)"; return s; }
+  function time(d) { var t = el("time", null, jdate(d)); t.setAttribute("datetime", d); return t; }
+  function ok(it) { return it && /^\\d{4}-\\d{2}-\\d{2}$/.test(it.date) && /^[A-Za-z0-9-]+$/.test(it.id) && typeof it.title === "string"; }
+  fetch(SRC, {cache: "no-cache"}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (items) {
+    if (!Array.isArray(items)) return;
+    items = items.filter(ok).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    if (MODE === "top") {
+      var sec = document.getElementById("news"); if (!sec) return;
+      if (!items.length) { sec.style.display = "none"; return; }
+      var ul = sec.querySelector(".news-list"); if (!ul) return;
+      ul.textContent = "";
+      items.slice(0, TOP_COUNT).forEach(function (it) {
+        var a = el("a"); a.href = "news.html#" + it.id;
+        a.appendChild(time(it.date)); a.appendChild(cat(it.category || "お知らせ"));
+        a.appendChild(el("span", "news-title", it.title)); a.appendChild(el("span", "news-arrow", "→"));
+        var li = el("li"); li.appendChild(a); ul.appendChild(li);
+      });
+      sec.style.display = "";
+    } else {
+      var box = document.querySelector(".news-items"); if (!box) return;
+      box.textContent = "";
+      if (!items.length) { box.appendChild(el("p", "news-empty", "現在お知らせはありません。")); return; }
+      items.forEach(function (it) {
+        var art = el("article", "news-item"); art.id = it.id;
+        var meta = el("div", "news-meta"); meta.appendChild(time(it.date)); meta.appendChild(cat(it.category || "お知らせ"));
+        art.appendChild(meta); art.appendChild(el("h2", null, it.title));
+        (Array.isArray(it.body) ? it.body : []).forEach(function (p) { art.appendChild(el("p", null, String(p))); });
+        box.appendChild(art);
+      });
+      if (location.hash) { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+    }
+  }).catch(function () {});
+})();
+</script>
+"""
+
+def add_loader(html, mode):
+    assert html.count("</body>") == 1
+    return html.replace("</body>", LOADER.replace("__MODE__", mode).replace("__URL__", NEWS_URL) + "</body>")
+
 def main():
     prepare_out()
     top = clean((ROOT / "creo-study-mita-onepage.html").read_text(encoding="utf-8"))
@@ -44,6 +96,8 @@ def main():
     news = clean((ROOT / "news.html").read_text(encoding="utf-8"))
     news = news.replace('creo-study-mita-onepage.html', 'index.html')
     news = re.sub(r'<!-- このファイルは tools/build_news.py で作られる。[^\n]*-->\n', '', news)
+    top = add_loader(top, "top")
+    news = add_loader(news, "list")
     (OUT / "index.html").write_text(top, encoding="utf-8")
     (OUT / "news.html").write_text(news, encoding="utf-8")
     used = set(re.findall(r'assets/[\w\-./]+\.(?:png|jpe?g|webp|svg)', top + news))
@@ -65,7 +119,8 @@ README = """クレオスタディ三田教室ページ 組み込み用ファイ�
     画像や news.html へのリンクはすべて相対パスなので、置き場所の名前は自由です。
   ・index.html のファイル名を変える場合は、news.html の中の「index.html」へのリンクも合わせて変えてください。
   ・文字コードは UTF-8 です。
-  ・外部から読み込んでいるのは Google Fonts と、アクセス欄の Google マップ（埋め込み）だけです。
+  ・外部から読み込んでいるのは Google Fonts、アクセス欄の Google マップ（埋め込み）、
+    お知らせのデータ（下の「お知らせについて」）です。
 
 ■ 公開後に設定していただきたいこと
   ・検索エンジン向けの canonical（正規URL）は入れていません。公開URLが決まったら、
@@ -76,8 +131,15 @@ README = """クレオスタディ三田教室ページ 組み込み用ファイ�
   ・送信ボタンを押すと、入力内容を本文にしたメールが、閲覧者のメールソフトで
     mita@creo-study.com 宛てに作成される方式です（サーバー側の設定は不要です）。
 
+■ お知らせについて
+  ・お知らせ（トップの「お知らせ」欄と news.html）は、ページを開いたときに
+    https://yossy6028.github.io/creo-study-mita-handoff/news.json を読み込んで表示します。
+    お知らせの追加・変更は制作者（吉井）がこのデータを更新するだけで反映されるため、
+    サーバー側のファイルを差し替えていただく必要はありません。
+  ・読み込めなかった場合は、ファイルに書き込まれているお知らせがそのまま表示されます。
+
 ■ 更新について
-  ・文章やお知らせの更新は、制作者（吉井）が修正したファイルをお渡しします。
+  ・お知らせ以外の文章の更新は、制作者（吉井）が修正したファイルをお渡しします。
 """
 
 if __name__ == "__main__":
